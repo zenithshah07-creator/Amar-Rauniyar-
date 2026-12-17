@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import PageIntro from "@/components/PageIntro";
-import { education, pageMeta } from "@/content/site";
+import { education, isPlaceholder, pageMeta } from "@/content/site";
 
 export const metadata: Metadata = {
   title: pageMeta.education.title,
@@ -10,6 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function EducationPage() {
+  const hasPlaceholders = education.some(
+    (item) => isPlaceholder(item.institution) || isPlaceholder(item.year)
+  );
+
   return (
     <>
       <PageIntro
@@ -27,19 +31,33 @@ export default function EducationPage() {
                 className="flex flex-col rounded-3xl border border-line bg-canvas p-7"
               >
                 <p className="eyebrow">
-                  <span className="placeholder">{item.institution}</span>
+                  <span
+                    className={
+                      isPlaceholder(item.institution) ? "placeholder" : undefined
+                    }
+                  >
+                    {item.institution}
+                  </span>
                   {" · "}
-                  <span className="placeholder">{item.year}</span>
+                  <span
+                    className={
+                      isPlaceholder(item.year) ? "placeholder" : undefined
+                    }
+                  >
+                    {item.year}
+                  </span>
                 </p>
                 <h2 className="mt-4 text-2xl leading-snug">{item.degree}</h2>
               </li>
             ))}
           </ul>
 
-          <p className="mt-8 max-w-2xl text-sm">
-            University names and years are still placeholders — add them in{" "}
-            <code>content/site.ts</code> before publishing.
-          </p>
+          {hasPlaceholders ? (
+            <p className="mt-8 max-w-2xl text-sm">
+              Some education details are still placeholders — update them in{" "}
+              <code>content/site.ts</code> before publishing.
+            </p>
+          ) : null}
         </div>
       </section>
     </>

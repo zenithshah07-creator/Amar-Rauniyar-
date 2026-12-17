@@ -25,14 +25,14 @@ export const site = {
     "Open to IT support and business roles in Boston and Greater Boston.",
 
   // --- Contact details ---------------------------------------------------
-  email: "[YOUR EMAIL]",
+  email: "amarrauniyarusa@gmail.com",
   phone: "[PHONE]",
-  linkedin: "[LINKEDIN URL]",
+  linkedin: "https://www.linkedin.com/in/amarrauniyar/",
 
   // --- Files -------------------------------------------------------------
-  /** Drop the real photo at public/photos/amar.jpg (or change this path). */
-  photo: "/photos/amar.jpg",
-  photoAlt: "Amar Rauniyar",
+  /** Transparent portrait PNG stored in public/ (served from the site root). */
+  photo: "/profil.jpeg",
+  photoAlt: "Portrait of Amar Rauniyar",
   /** Drop the résumé PDF at public/resume.pdf. */
   resumePath: "/resume.pdf",
   resumeLabel: "Résumé (PDF)",
@@ -187,10 +187,10 @@ export type Degree = {
 };
 
 export const education: Degree[] = [
-  { degree: "Master's in Rural Development", institution: "[UNIVERSITY]", year: "[YEAR]" },
-  { degree: "Bachelor of Laws (LLB)", institution: "[UNIVERSITY]", year: "[YEAR]" },
-  { degree: "Bachelor of Information Management", institution: "[UNIVERSITY]", year: "[YEAR]" },
-  { degree: "Bachelor of Education", institution: "[UNIVERSITY]", year: "[YEAR]" },
+  { degree: "Bachelor of Laws (LLB)", institution: "Tribhuvan University", year: "[YEAR]" },
+  { degree: "Master's in Rural Development", institution: "Tribhuvan University", year: "2020" },
+  { degree: "Bachelor of Education", institution: "Tribhuvan University", year: "[YEAR]" },
+  { degree: "Bachelor of Information Management", institution: "Tribhuvan University", year: "2014" },
 ];
 
 export const pageMeta = {
